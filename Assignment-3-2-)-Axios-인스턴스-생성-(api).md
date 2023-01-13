@@ -39,24 +39,31 @@ export default AxiosClient;
 
 # 📝 API 코드 작성 및 타입 지정
 - 타입 지정 인터페이스 `HttmlClient`를 그대로 구현 
+- AxiosResponse 를 import 하여 해당하는 메소드별 Return 값의 타입을 지정
 ```tsx
 export interface HttpClient {
   instance: AxiosInstance;
   count: number;
   _responseMiddleware: () => void;
-  get: (url: string) => any; //FIXME: 타입 추가
+  get: (keyword: string) => Promise<AxiosResponse>; //FIXME: 타입 추가
+}
+
+export interface CacheService {
+  //...중략
+  _getApiResult: () => Promise<AxiosResponse<Results>>;
 }
 ```
 
-- `api.ts`
+- <s>`api.ts`</s>
   - <s>해당 파일 삭제</s> => context 구현시 위의 axiosClient 를 주입해서 사용 
 
+- `LocalCacheService.ts` 파일 > sickList를 받아오는 api 메소드 
 ```tsx
-import axiosClient from './axiosClient';
-
-const BASE_URL: string = 'http://localhost:4000/sick';
-const client = new axiosClient(BASE_URL);
-
-export const getResult = (keyword: string) => client.get(keyword);
-
+  _getApiResult() {
+    const newResults = this._httpClient.get(this._keyword);
+    this._cache.set(this._keyword, newResults);
+    return newResults;
+  }
 ```
+
+- 
