@@ -9,6 +9,9 @@
     - 스타일 관련 라이브러리: CSS module
     - HTTP Client(axios 등)
 
+### 팀 컴벤션
+[공통 팀 컴벤션 링크](https://github.com/wanted-pre-onboarding-team-7/pre-onboarding-8th-2-7/wiki/%5B7%ED%8C%80%5D-%ED%8C%80-%EC%BB%A8%EB%B2%A4%EC%85%98)
+
 ### 🙋🏻‍♀️ 역할 분담
 - 과제 best practice 토론 총괄 및 과제 나누기(+서기): 2 명
     - Week 3: 임수진, 김수진
