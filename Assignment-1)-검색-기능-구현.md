@@ -6,7 +6,7 @@
 ![1](https://user-images.githubusercontent.com/56298540/212278535-09f4ce6a-f0fe-48d8-aadc-5096b031a5d2.PNG)
 ![image](https://user-images.githubusercontent.com/56298540/212279221-b4576c30-150d-495d-8ff7-43aee33e6371.png)
 
-# 2) 볼드처리
+# 📝 볼드처리
 * 💻 참고코드 : 김형욱
     * 볼드처리하는 컴포넌트 `KeywordEmphasize.tsx`를 작성
     * 반복 작성되는 `sickNm.split(keyword)`를 `splitSickNm ` 변수로 작성
