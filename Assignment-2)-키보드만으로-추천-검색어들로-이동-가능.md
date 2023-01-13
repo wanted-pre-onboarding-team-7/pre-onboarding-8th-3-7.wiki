@@ -1,8 +1,8 @@
-* 🙋🏻‍♀️ 담당자 : 김수진, 김형욱
-* 💻 참고코드 : 차지환
+* 🙋🏻‍♀️ 담당자 : 이수창, 차지환
+* 💻 참고코드 : 이수창
 # 📝 키보드만으로 추천 검색어들로 이동 가능
-- 커스터마이징한 훅을 활용하여 구현함
-- arrowdown,arrowup,enter의 키보드 이벤트를 활용하여 검색어를 이동할 수 있음
+- 커스터마이징한 훅을 활용하여 구현
+- `arrowdown,arrowup,enter`의 키보드 이벤트를 활용하여 검색어 이동
 ```ts
 import React, { useState, useRef, KeyboardEvent } from 'react';
 
