@@ -2,6 +2,11 @@
 
 # debounce
 
+- 입력마다 API를 호출하지 않도록 API 호출 횟수를 줄이기 위해 디바운스 기법을 이용해 불필요한 API 요청이 가는 것을 방지
+- 커스텀 훅을 생성해 디바운스 구현
+
+<br/>
+
 **useDebounce.ts**
 ```js
 function useDebounce(value: string, delay: number) {
@@ -25,10 +30,6 @@ function useDebounce(value: string, delay: number) {
 
 export default useDebounce;
 ```
-- 입력마다 API를 호출하지 않도록 API 호출 횟수를 줄이기 위해 디바운스 기법을 이용해 불필요한 API 요청이 가는 것을 방지
-- 커스텀 훅을 생성해 디바운스 구현
-
-<br/>
 
 
 **Home.tsx**
