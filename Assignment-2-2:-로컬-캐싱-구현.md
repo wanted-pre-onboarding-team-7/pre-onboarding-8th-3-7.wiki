@@ -5,7 +5,18 @@
 
 ### 📝 로컬 데이터 저장 로직 구현 (Recoil-Persist)
 
+```ts
+export interface CacheService {
+  httpClient: HttpClient;
+  cache: Map<string, Results>;
+  keyword: string;
+  getResultsByKeyword: GetResultByKeyword;
+  _isCacheExist: () => boolean;
+  _getCacheResults: () => Results;
+  _getApiResult: () => Results;
+}
 
+```
 
 
 ```tsx
@@ -46,18 +57,7 @@ export class LocalCacheService implements CacheService {
 ```
 
 
-```ts
-export interface CacheService {
-  httpClient: HttpClient;
-  cache: Cache;
-  keyword: string;
-  getResultsByKeyword: GetResultByKeyword;
-  _isCacheExist: () => boolean;
-  _getCacheResults: () => Results;
-  _getApiResult: () => Results;
-}
 
-```
 
 
 
