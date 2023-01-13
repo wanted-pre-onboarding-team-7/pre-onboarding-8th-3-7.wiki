@@ -10,7 +10,8 @@
     - HTTP Client(axios 등)
 
 ### 팀 컴벤션
-[공통 팀 컴벤션 링크](https://github.com/wanted-pre-onboarding-team-7/pre-onboarding-8th-2-7/wiki/%5B7%ED%8C%80%5D-%ED%8C%80-%EC%BB%A8%EB%B2%A4%EC%85%98)
+[week1-4 공통 적용 컴벤션](https://github.com/wanted-pre-onboarding-team-7/team-7-Convention/wiki)
+[week3 적용 컨벤션](https://github.com/wanted-pre-onboarding-team-7/team-7-Convention/wiki/%5Bweek3%5D-%EC%BB%A8%EB%B2%A4%EC%85%98)
 
 ### 🙋🏻‍♀️ 역할 분담
 - 과제 best practice 토론 총괄 및 과제 나누기(+서기): 2 명
