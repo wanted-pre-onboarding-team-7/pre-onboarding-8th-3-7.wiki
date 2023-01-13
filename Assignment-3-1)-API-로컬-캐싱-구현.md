@@ -1,5 +1,6 @@
-- Best Practice 선정: 차지환
-- 담당자: 유서경
+* 🙋🏻‍♀️ 담당자: 유서경
+* 💻 Best Practice: 차지환
+
 
 # 📝 SearchApiService 레이어 분리
 ## 사용 예시
