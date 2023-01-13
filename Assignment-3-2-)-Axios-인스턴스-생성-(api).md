@@ -2,7 +2,7 @@
 - 참고코드 : 수창님
 - 🙋🏻‍♀️ 담당자 : 경지윤
 
-# 1. Axios 인스턴스 생성 
+# 📝 Axios 인스턴스 생성 
 - `axiosClient.ts`
   - 클래스로 인스턴스 생성 
   - response 미들웨어를 생성하여 응답값을 받기전에 7개씩 `slice` 적용
@@ -37,7 +37,7 @@ export default AxiosClient;
 
 ```
 
-# 2. API 코드 작성 및 타입 지정
+# 📝 API 코드 작성 및 타입 지정
 - 타입 지정 인터페이스 `HttmlClient`를 그대로 구현 
 ```tsx
 export interface HttpClient {
