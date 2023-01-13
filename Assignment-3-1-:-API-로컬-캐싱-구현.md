@@ -74,7 +74,7 @@ export const SearchApiProvider: React.FC<ISearchApiService> = ({
 
 # 📝 LocalCacheService 클래스에서 API 로컬 캐싱 구현
 ## 구현 방법
-- 생성 시 API 호출 로직을 담당하는 `_httpClient`를 주입받고 `_cache`를 `new Map();`으로 초기화
+- 생성 시 API 호출 로직을 담당하는 `_httpClient`를 주입받고 `_cache`를 `Map();`으로 초기화
    - Map: key-value 저장 시 객체와 달리 override를 허용하지 않아 object injection attack을 방지할 수 있으며, 정보의 추가-삭제가 빈번히 발생하는 로직에서 객체보다 성능이 좋음
    - 참고 문서: [MDN Map](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Map)
 
