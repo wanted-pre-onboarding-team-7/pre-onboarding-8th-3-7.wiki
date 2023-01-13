@@ -65,5 +65,3 @@ export interface CacheService {
     return newResults;
   }
 ```
-
-- 
