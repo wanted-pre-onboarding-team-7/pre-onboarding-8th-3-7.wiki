@@ -1,6 +1,74 @@
 - Best Practice 선정: 차지환
 - 담당자: 유서경
 
+# 📝 SearchApiService 레이어 분리
+- `keyword` 기반 검색 결과를 리턴하는 `SearchApiProvider`를 `App` 내 모든 컴포넌트에서 접근 가능하도록 레이어 분리
+- API 호출을 관리하는 `AxiosClient`를 로컬 캐싱을 구현한 `LocalCacheService`에 주입하여 사용
+
+```tsx
+src/index.tsx
+const BASE_URL: string = 'http://localhost:4000/sick';
+const httpClient = new AxiosClient(BASE_URL);
+const cacheService = new LocalCacheService(httpClient);
+
+root.render(
+  <React.StrictMode>
+    <SearchApiProvider cacheService={cacheService}>
+      <App />
+    </SearchApiProvider>
+  </React.StrictMode>,
+);
+```
+
+- `getResultsByKeyword` 메소드를 context로 전달하여 사용
+- `{} as ISearchApiContext`로 context 초기화하여 `null`로 초기화시 발생하는 타입스크립트 오류 방지
+```ts
+interface ISearchApiService {
+  cacheService: CacheService;
+  children: React.ReactNode;
+}
+
+```
+
+```tsx
+src/context.SearchApiService
+const SearchApiContext = createContext<ISearchApiContext>(
+  {} as ISearchApiContext,
+);
+
+export const useSearchApi = () => useContext(SearchApiContext);
+
+export const SearchApiProvider: React.FC<ISearchApiService> = ({
+  cacheService,
+  children,
+}) => {
+  const getResultsByKeyword: GetResultByKeyword =
+    cacheService.getResultsByKeyword.bind(cacheService);
+
+  return (
+    <SearchApiContext.Provider
+      value={{
+        getResultsByKeyword,
+      }}
+    >
+      {children}
+    </SearchApiContext.Provider>
+  );
+};
+
+
+
+
+
+- 사용 
+```tsx
+function Home() {
+  const searchApi = useSearchApi();
+  ...
+  const response = await searchApi.getResultsByKeyword(e.target.value);
+  ...
+
+```
 
 
 # 📝 API 로컬 캐싱 구현
@@ -68,64 +136,6 @@ export class LocalCacheService implements CacheService {
 
 
 
-# 📝 SearchApiService 레이어 분리
 
-```tsx
-src/index.tsx
-const BASE_URL: string = 'http://localhost:4000/sick';
-const httpClient = new AxiosClient(BASE_URL);
-const cacheService = new LocalCacheService(httpClient);
-
-root.render(
-  <React.StrictMode>
-    <SearchApiProvider cacheService={cacheService}>
-      <App />
-    </SearchApiProvider>
-  </React.StrictMode>,
-);
-```
-
-
-```tsx
-src/context.SearchApiService
-const SearchApiContext = createContext<ISearchApiContext>(
-  {} as ISearchApiContext,
-);
-
-export const useSearchApi = () => useContext(SearchApiContext);
-
-export const SearchApiProvider: React.FC<ISearchApiService> = ({
-  cacheService,
-  children,
-}) => {
-  const getResultsByKeyword: GetResultByKeyword =
-    cacheService.getResultsByKeyword.bind(cacheService);
-
-  return (
-    <SearchApiContext.Provider
-      value={{
-        getResultsByKeyword,
-      }}
-    >
-      {children}
-    </SearchApiContext.Provider>
-  );
-};
-
-
-```
-
-
-
-
-- 사용 
-```tsx
-function Home() {
-  const searchApi = useSearchApi();
-  ...
-  const response = await searchApi.getResultsByKeyword(e.target.value);
-  ...
-
-```
 
 
