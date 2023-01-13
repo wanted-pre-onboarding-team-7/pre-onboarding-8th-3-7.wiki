@@ -4,6 +4,8 @@
 
 
 ### 📝 로컬 데이터 저장 로직 구현 (Recoil-Persist)
+- Map: key-value 저장 시 객체와 달리 override를 허용하지 않아 object injection attack을 방지할 수 있으며, 정보의 추가-삭제가 빈번히 발생하는 로직에서 객체보다 성능이 좋음
+ - 참고 문서: [MDN Map](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Map)
 
 ```ts
 export interface CacheService {
