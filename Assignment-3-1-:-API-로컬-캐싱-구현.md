@@ -73,11 +73,21 @@ export const SearchApiProvider: React.FC<ISearchApiService> = ({
 
 
 # 📝 LocalCacheService 클래스에서 API 로컬 캐싱 구현
-- 생성 시 API 호출 로직을 담당하는 `_httpClient`를 주입받고 `this._cache = new Map();`으로 초기화
-- `interface`에서 private field/method 지원하지 않아 `_`를 사용하여 암묵적으로 표기. `getResultsByKeyword`를 제외하고 모든 field/method는 private으로 사용
+## 구현 방법
+- 생성 시 API 호출 로직을 담당하는 `_httpClient`를 주입받고 `_cache`를 `new Map();`으로 초기화
+   - Map: key-value 저장 시 객체와 달리 override를 허용하지 않아 object injection attack을 방지할 수 있으며, 정보의 추가-삭제가 빈번히 발생하는 로직에서 객체보다 성능이 좋음
+   - 참고 문서: [MDN Map](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Map)
+
 - `getResultsByKeyword` method: keyword를 인자로 받아 `cache` 내 데이터가 없는 경우 API를 호출하여 해당 데이터를 저장하고, `cache` 내 데이터가 있는 경우 캐시 데이터를 반환
-- Map: key-value 저장 시 객체와 달리 override를 허용하지 않아 object injection attack을 방지할 수 있으며, 정보의 추가-삭제가 빈번히 발생하는 로직에서 객체보다 성능이 좋음
-- 참고 문서: [MDN Map](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Map)
+   - 브라우저 저장소를 별도로 사용하지 않고 앱 내에서 자체 로컬 캐싱
+   - API의 최신 데이터를 갱신하기 위해 앱이 종료되면 로컬 캐시 데이터도 함께 삭제
+
+
+
+- `interface`에서 private field/method 지원하지 않아 `_`를 사용하여 암묵적으로 표기. `getResultsByKeyword`를 제외하고 모든 field/method는 private으로 사용
+
+
+
 
 ```ts
 export interface CacheService {
