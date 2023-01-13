@@ -2,6 +2,7 @@
 - 담당자: 유서경
 
 # 📝 SearchApiService 레이어 분리
+## 사용 예시
 - `keyword` 기반 검색 결과를 리턴하는 `SearchApiProvider`를 `App` 내 모든 컴포넌트에서 접근 가능하도록 레이어 분리
 - API 호출을 관리하는 `AxiosClient`를 로컬 캐싱을 구현한 `LocalCacheService`에 주입하여 사용
 
@@ -19,6 +20,16 @@ root.render(
   </React.StrictMode>,
 );
 ```
+- `Home`컴포넌트에서 `useSearchApi` 훅을 사용하여 `getResultsByKeyword` 메소드로 키워드에 따른 검색 결과 반환받음
+```tsx
+function Home() {
+  const searchApi = useSearchApi();
+  ...
+  const response = await searchApi.getResultsByKeyword(e.target.value); //e.target.value: 사용자가 입력한 키워드
+  ...
+
+```
+## 구현 코드
 
 - `getResultsByKeyword` 메소드를 context로 전달하여 사용
 - `{} as ISearchApiContext`로 context 초기화하여 `null`로 초기화시 발생하는 타입스크립트 오류 방지
@@ -55,20 +66,9 @@ export const SearchApiProvider: React.FC<ISearchApiService> = ({
     </SearchApiContext.Provider>
   );
 };
-
-
-
-
-
-- 사용 
-```tsx
-function Home() {
-  const searchApi = useSearchApi();
-  ...
-  const response = await searchApi.getResultsByKeyword(e.target.value);
-  ...
-
 ```
+
+
 
 
 # 📝 API 로컬 캐싱 구현
