@@ -1,4 +1,4 @@
-- 수진님(임) 이 작성
+- 담당자: 임수진
 
 # debounce
 
@@ -44,5 +44,18 @@ useSearchKeyword(debouncedKeyword, setData);
 
 # loading UI
 - 검색어가 입력되고 setTimeout으로 지연되는 시간 동안 검색 중임을 알리는 UI 구현
+
 ```js
+useEffect(() => {
+    setIsLoading(true); // API 함수 실행 전
+    const timer = setTimeout(() => {
+      setDebouncedKeyword(value);
+      setIsLoading(false); // API 함수 실행 후
+    }, delay);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [value, delay]);
 ```
+- isLoading state를 이용해 실행 전과 실행 후 불린 값을 달리 주어 true 이면 '검색 중'이 표출
