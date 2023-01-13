@@ -1,5 +1,5 @@
 - 🙋🏻‍♀️ 담당자: 경지윤
-* 💻 Best Practice: 수창님
+* 💻 Best Practice: 이수창
 
 # 📝 Axios 인스턴스 생성 
 - axios 인스턴스 생성과 미들웨어코드, get 메소드코드를 모듈화하기 위해서 class 로 코드를 작성
