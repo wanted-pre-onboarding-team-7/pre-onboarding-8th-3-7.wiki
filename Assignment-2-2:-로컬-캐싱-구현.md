@@ -59,15 +59,7 @@ export interface CacheService {
 
 ```
 
-- 사용 
-```tsx
-function Home() {
-  const searchApi = useSearchApi();
-  ...
-  const response = await searchApi.getResultsByKeyword(e.target.value);
-  ...
 
-```
 
 
 
@@ -117,6 +109,19 @@ export const SearchApiProvider: React.FC<ISearchApiService> = ({
   );
 };
 
+
+```
+
+
+
+
+- 사용 
+```tsx
+function Home() {
+  const searchApi = useSearchApi();
+  ...
+  const response = await searchApi.getResultsByKeyword(e.target.value);
+  ...
 
 ```
 
