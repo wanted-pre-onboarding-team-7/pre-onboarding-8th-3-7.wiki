@@ -43,7 +43,6 @@ useSearchKeyword(debouncedKeyword, setData);
 - 일정 시간 후(0.5초)에 input에 입력된 값를 반환하게 되어 API 호출 횟수 감소
 
 # 📝 loading UI
-- 경지윤님 코드 참조
 - 검색어가 입력되고 setTimeout으로 지연되는 시간 동안 검색 중임을 알리는 UI 구현
 
 ```js
