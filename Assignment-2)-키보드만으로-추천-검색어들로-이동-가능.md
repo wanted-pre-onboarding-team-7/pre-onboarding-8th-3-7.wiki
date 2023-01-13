@@ -44,6 +44,6 @@ export default function useKeyboard(
 
   return [currentIndex, ulRef, handleKeyPress];
 }
+```
 - 커스터마이징한 훅을 활용하여 구현함
 - arrowdown,arrowup,enter의 키보드 이벤트를 활용하여 검색어를 이동할 수 있음
-```
