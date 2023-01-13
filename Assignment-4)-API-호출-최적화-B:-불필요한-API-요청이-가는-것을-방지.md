@@ -1,6 +1,6 @@
-- 담당자: 임수진
-
-# debounce
+* 🙋🏻‍♀️ 담당자 :  임수진
+* 💻 Best Practice: 경지윤
+# 📝 debounce
 
 - 입력마다 API를 호출하지 않도록 API 호출 횟수를 줄이기 위해 디바운스 기법을 이용해 불필요한 API 요청이 가는 것을 방지
 - 커스텀 훅을 생성해 디바운스 구현
@@ -42,7 +42,7 @@ useSearchKeyword(debouncedKeyword, setData);
 ```
 - 일정 시간 후(0.5초)에 input에 입력된 값를 반환하게 되어 API 호출 횟수 감소
 
-# loading UI
+# 📝 loading UI
 - 경지윤님 코드 참조
 - 검색어가 입력되고 setTimeout으로 지연되는 시간 동안 검색 중임을 알리는 UI 구현
 
@@ -67,4 +67,4 @@ useEffect(() => {
 // false일 경우 검색된 단어가 표출
 )
 ```
-- isLoading state를 이용해 실행 전과 실행 후 불린 값을 달리 주어 true 이면 '검색 중'이 표출
+- `isLoading` state를 이용해 실행 전과 실행 후 불린 값을 달리 주어 `true` 이면 '검색 중'이 표출
