@@ -58,4 +58,12 @@ useEffect(() => {
     };
   }, [value, delay]);
 ```
+
+```js
+{isLoading ? (
+  <Loading />
+) : (
+// false일 경우 검색된 단어가 표출
+)
+```
 - isLoading state를 이용해 실행 전과 실행 후 불린 값을 달리 주어 true 이면 '검색 중'이 표출
